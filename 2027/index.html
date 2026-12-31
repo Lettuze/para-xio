@@ -22,7 +22,7 @@ html{background:#0b1026}
 body{margin:0;min-height:100vh;min-height:100svh;color:#f6ead2;font-family:"Cormorant Garamond",Georgia,serif;overflow-x:hidden;
   background:radial-gradient(120% 70% at 50% -10%,var(--c1,#232b6b) 0%,var(--c2,#121744) 38%,#0b1026 70%,#060818 100%) fixed}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:38vh;background:radial-gradient(60% 100% at 50% 100%,rgba(232,127,150,var(--g,.22)),transparent 70%);pointer-events:none;z-index:1}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+#stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .star{position:absolute;border-radius:50%;background:#fff;opacity:.5;animation:tw 3.2s ease-in-out infinite}
 .star.g{background:#ffe3a3;box-shadow:0 0 7px 1px rgba(255,214,140,.65)}
 @keyframes tw{0%,100%{opacity:.12}50%{opacity:1}}
@@ -82,7 +82,7 @@ body.final #final{display:flex}
 .e{height:1em;width:1em;vertical-align:-.14em;display:inline-block}
 
 /* ---- album ---- */
-.album{width:min(94vw,640px);margin:6px auto 70px;text-align:center}
+.album{overflow-x:clip;width:min(94vw,640px);margin:6px auto 140px;text-align:center}
 .atitle{font-weight:600;font-size:clamp(28px,8.4vw,42px);line-height:1.12;color:#fff4d9;margin:0 auto 22px;max-width:15em}
 .atitle .e{height:.9em;width:.9em;vertical-align:-.1em}
 .cols{display:flex;gap:12px;align-items:flex-start}
@@ -106,7 +106,7 @@ body.final #final{display:flex}
 .pol.in{opacity:1;transform:rotate(var(--r,0deg))}
 .pol img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e9e1d2}
 .atitle.fun{position:relative}
-.atitle.fun::before{content:"";position:absolute;left:50%;top:50%;width:125%;height:230%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,190,120,.17),rgba(255,190,120,0));z-index:-1;pointer-events:none}
+.atitle.fun::before{content:"";position:absolute;left:50%;top:50%;width:100%;height:230%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,190,120,.17),rgba(255,190,120,0));z-index:-1;pointer-events:none}
 .atitle.fun.a2::before{background:radial-gradient(closest-side,rgba(200,170,255,.16),rgba(200,170,255,0))}
 .more{margin:0 auto 34px;text-align:center}
 .orn{display:block;height:14px;width:min(70%,260px);margin:0 auto 6px;background:linear-gradient(90deg,transparent,rgba(242,207,139,.75) 32%,transparent 45%,transparent 55%,rgba(242,207,139,.75) 68%,transparent) center/100% 1px no-repeat;position:relative}
@@ -117,10 +117,14 @@ body.final #final{display:flex}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(45deg);opacity:.45}50%{transform:translateY(8px) rotate(45deg);opacity:1}}
 .teamo{text-shadow:0 0 22px rgba(255,200,130,.45)}
 body.finale #fw{z-index:3}
-.song{width:min(100%,420px);margin:38px auto 0}
-.song p{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(26px,7.2vw,32px);color:var(--gold);margin:0 0 10px}
-.song p .e{height:.9em;width:.9em}
-.song iframe{display:block;width:100%;height:152px;border:0;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#music{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(10px + env(safe-area-inset-bottom));width:min(94vw,420px);z-index:6;transform:translateY(170%);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;pointer-events:none}
+#music.on{transform:none;opacity:1;pointer-events:auto}
+body.mhide #music.on{transform:translateY(170%);opacity:0;pointer-events:none}
+#music iframe{display:block;width:100%;height:80px;border:0;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+#mtog{position:fixed;right:12px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:7;width:40px;height:40px;border-radius:50%;border:1px solid rgba(242,207,139,.55);background:rgba(11,16,38,.82);display:none;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:bottom .5s}
+#mtog.on{display:grid}
+#mtog img{width:20px;height:20px}
+body.mhide #mtog{bottom:calc(14px + env(safe-area-inset-bottom))}
 #lb{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(5,8,20,.93);cursor:zoom-out;padding:12px}
 #lb img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){.pol{transition:none;transform:rotate(var(--r,0deg));opacity:1}}
@@ -170,9 +174,10 @@ body.finale #fw{z-index:3}
     <p class="afinal">De todo lo que me pasó este 2026, tú fuiste mi evento favorito.<br>Ojalá se repita todos los años <img class="e" src="emoji/1fae6.svg" alt=""></p>
     <figure class="pol hero" style="--r:-1.0deg"><img src="fotos/14.jpg" width="1400" height="788" loading="lazy" alt=""></figure>
     <p class="teamo">Te amo</p>
-    <div class="song"><p>Dale play <img class="e" src="emoji/1f3a7.svg" alt=""></p><iframe title="Just the Way You Are, Bruno Mars" src="https://open.spotify.com/embed/track/7BqBn9nzAq8spo5e7cZ0dJ?utm_source=generator&amp;theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
   </section>
 </main>
+<div id="music" aria-label="Música"><div id="mhost"><div id="mph"></div></div></div>
+<button id="mtog" aria-label="Mostrar u ocultar la música"><img src="emoji/1f3a7.svg" alt=""></button>
 <div id="lb" hidden><img alt=""></div>
 
 <script>
@@ -274,7 +279,7 @@ function tick(){
   }
 }
 function go(late){
-  if(partyOn)return;partyOn=true;
+  if(partyOn)return;partyOn=true;initMusic();
   document.body.classList.remove("final");
   $("wait").hidden=true;$("final").hidden=true;
   $("party").hidden=false;scrollTo(0,0);
@@ -312,6 +317,30 @@ function watchFinale(){
   })},{threshold:1});
   io.observe(t);
 }
+/* ---------- musica (reproductor oficial de Spotify) ---------- */
+var ctrl=null,wantPlay=false,musicInit=false,TRACK="7BqBn9nzAq8spo5e7cZ0dJ";
+window.onSpotifyIframeApiReady=function(api){
+  try{api.createController($("mph"),{uri:"spotify:track:"+TRACK,width:"100%",height:80},function(c){
+    ctrl=c;
+    c.addListener("ready",function(){if(wantPlay){try{c.play()}catch(e){}}});
+  })}catch(e){}
+};
+function initMusic(){
+  if(musicInit)return;musicInit=true;
+  var sc=document.createElement("script");sc.src="https://open.spotify.com/embed/iframe-api/v1";sc.async=true;
+  document.head.appendChild(sc);
+}
+function playMusic(){
+  wantPlay=true;
+  if(ctrl){try{ctrl.play()}catch(e){}}
+  $("music").classList.add("on");$("mtog").classList.add("on");
+  setTimeout(function(){
+    if(!$("mhost").querySelector("iframe")){
+      $("mhost").innerHTML='<iframe title="Just the Way You Are, Bruno Mars" src="https://open.spotify.com/embed/track/'+TRACK+'?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
+    }
+  },5000);
+}
+$("mtog").addEventListener("click",function(){document.body.classList.toggle("mhide")});
 function showEnv(){var w=$("envwrap");w.hidden=false;w.classList.add("in")}
 function showAlbum(){
   var A=$("album");if(!A.querySelector(".pol"))return;A.hidden=false;watchFinale();tint();
@@ -323,6 +352,7 @@ function showAlbum(){
 function openLetter(){
   var env=$("env"),L=$("letter");
   if(!L.hidden)return;
+  playMusic();
   env.classList.add("open");env.style.animation="none";$("tap").style.visibility="hidden";
   barrage(1800,260);
   setTimeout(function(){
