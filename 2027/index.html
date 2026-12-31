@@ -79,6 +79,19 @@ body.final #final{display:flex}
 .letter p:last-child{margin-bottom:0}
 .letter .hi{font-weight:700;color:var(--wine);font-size:1.22em;line-height:1.15;margin-bottom:.8em}
 .e{height:1em;width:1em;vertical-align:-.14em;display:inline-block}
+
+/* ---- album ---- */
+.album{width:min(94vw,640px);margin:6px auto 90px;text-align:center}
+.atitle{font-weight:600;font-size:clamp(28px,8.4vw,42px);line-height:1.12;color:#fff4d9;margin:0 auto 28px;max-width:15em}
+.atitle .e{height:.9em;width:.9em;vertical-align:-.1em}
+.cols{display:flex;gap:16px;align-items:flex-start}
+.col{flex:1;min-width:0}
+.pol{margin:0 0 20px;background:#fbf7ee;padding:7px 7px 24px;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5);transform:rotate(var(--r,0deg)) translateY(26px);opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.pol.in{opacity:1;transform:rotate(var(--r,0deg))}
+.pol img{display:block;width:100%;height:auto;background:#e9e1d2}
+#lb{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(5,8,20,.93);cursor:zoom-out;padding:12px}
+#lb img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){.pol{transition:none;transform:rotate(var(--r,0deg));opacity:1}}
 @media (prefers-reduced-motion:reduce){.star,#env,.tap{animation:none}}
 </style>
 </head>
@@ -116,7 +129,12 @@ body.final #final{display:flex}
     <p class="tap" id="tap">Tócala para abrirla</p>
   </div>
   <article class="letter" id="letter" hidden></article>
+  <section class="album" id="album" hidden>
+    <h2 class="atitle">Gracias por hacer este 2026 un año más bonito <img class="e" src="emoji/1f97a.svg" alt=""></h2>
+    <div class="cols"><div class="col"><figure class="pol" style="--r:-2.4deg"><img src="fotos/01.jpg" width="750" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:-1.3deg"><img src="fotos/03.jpg" width="562" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:1.4deg"><img src="fotos/06.jpg" width="750" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:-2.6deg"><img src="fotos/07.jpg" width="563" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:1.8deg"><img src="fotos/10.jpg" width="1000" height="750" loading="lazy" alt=""></figure></div><div class="col"><figure class="pol" style="--r:1.9deg"><img src="fotos/02.jpg" width="717" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:2.5deg"><img src="fotos/04.jpg" width="750" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:-2.0deg"><img src="fotos/05.jpg" width="562" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:2.1deg"><img src="fotos/08.jpg" width="763" height="763" loading="lazy" alt=""></figure><figure class="pol" style="--r:-1.5deg"><img src="fotos/09.jpg" width="553" height="1000" loading="lazy" alt=""></figure></div></div>
+  </section>
 </main>
+<div id="lb" hidden><img alt=""></div>
 
 <script>
 (function(){
@@ -187,7 +205,7 @@ function frame(now){
 }
 document.addEventListener("pointerdown",function(e){
   if(!partyOn)return;
-  if(e.target.closest&&(e.target.closest("button")||e.target.closest(".letter")))return;
+  if(e.target.closest&&(e.target.closest("button")||e.target.closest(".letter")||e.target.closest(".album")||e.target.closest("#lb")))return;
   burst(e.clientX,e.clientY,null,Math.random()<.25);
 });
 var ambientMs=2600,ambientOn=false;
@@ -229,19 +247,33 @@ function go(late){
   if(qs.has("carta"))setTimeout(openLetter,500);
 }
 function showEnv(){var w=$("envwrap");w.hidden=false;w.classList.add("in")}
+function showAlbum(){
+  var A=$("album");A.hidden=false;
+  var pols=A.querySelectorAll(".pol");
+  if(!("IntersectionObserver" in window)){for(var i=0;i<pols.length;i++)pols[i].classList.add("in");return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  for(var j=0;j<pols.length;j++)io.observe(pols[j]);
+}
 function openLetter(){
   var env=$("env"),L=$("letter");
   if(!L.hidden)return;
   env.classList.add("open");env.style.animation="none";$("tap").style.visibility="hidden";
   barrage(1800,260);
   setTimeout(function(){
-    L.innerHTML=decodeLetter();L.hidden=false;
+    L.innerHTML=decodeLetter();L.hidden=false;showAlbum();
     $("envwrap").style.display="none";
     ambientMs=6500;
     setTimeout(function(){L.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},350);
   },1500);
 }
 $("env").addEventListener("click",openLetter);
+$("album").addEventListener("click",function(e){
+  var im=e.target.closest&&e.target.closest(".pol img");
+  if(!im)return;
+  $("lb").firstChild.src=im.src;$("lb").hidden=false;
+});
+$("lb").addEventListener("click",function(){this.hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("lb").hidden=true});
 
 if(qs.has("abrir")||qs.has("carta"))target=Date.now()-1;
 if(target-Date.now()<=0){go(true)}else{tick();setInterval(tick,200)}
