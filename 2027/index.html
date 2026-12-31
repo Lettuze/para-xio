@@ -133,7 +133,7 @@ body.final #final{display:flex}
   <article class="letter" id="letter" hidden></article>
   <section class="album" id="album" hidden>
     <h2 class="atitle">Gracias por hacer este 2026 un año más bonito <img class="e" src="emoji/1f97a.svg" alt=""></h2>
-    <div class="cols"><div class="col"><figure class="pol" style="--r:-2.4deg"><img src="fotos/01.jpg" width="750" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:-1.3deg"><img src="fotos/03.jpg" width="562" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:1.4deg"><img src="fotos/06.jpg" width="750" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:-2.6deg"><img src="fotos/07.jpg" width="563" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:1.8deg"><img src="fotos/10.jpg" width="1000" height="750" loading="lazy" alt=""></figure></div><div class="col"><figure class="pol" style="--r:1.9deg"><img src="fotos/02.jpg" width="717" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:2.5deg"><img src="fotos/04.jpg" width="750" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:-2.0deg"><img src="fotos/05.jpg" width="562" height="1000" loading="lazy" alt=""></figure><figure class="pol" style="--r:2.1deg"><img src="fotos/08.jpg" width="763" height="763" loading="lazy" alt=""></figure><figure class="pol" style="--r:-1.5deg"><img src="fotos/09.jpg" width="553" height="1000" loading="lazy" alt=""></figure></div></div>
+    <div class="cols"></div>
     <p class="aclose">Tienes algo muy especial. No hubo un solo día que no estuvieras en mi mente <img class="e" src="emoji/1f97a.svg" alt=""><img class="e" src="emoji/1faf5.svg" alt=""></p>
   </section>
 </main>
@@ -251,7 +251,7 @@ function go(late){
 }
 function showEnv(){var w=$("envwrap");w.hidden=false;w.classList.add("in")}
 function showAlbum(){
-  var A=$("album");A.hidden=false;
+  var A=$("album");if(!A.querySelector(".pol"))return;A.hidden=false;
   var pols=A.querySelectorAll(".pol");
   if(!("IntersectionObserver" in window)){for(var i=0;i<pols.length;i++)pols[i].classList.add("in");return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
